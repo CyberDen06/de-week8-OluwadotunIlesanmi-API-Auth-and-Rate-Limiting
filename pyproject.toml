@@ -1,0 +1,42 @@
+[tool.poetry]
+name = "github-connector"
+version = "1.0.0"
+description = "A resilient GitHub API client library with built-in retry logic and error handling"
+authors = ["CodePulse Engineering Team <engineering@codepulse.dev>"]
+readme = "README.md"
+license = "MIT"
+homepage = "https://github.com/codepulse/github-connector"
+repository = "https://github.com/codepulse/github-connector"
+keywords = ["github", "api", "client", "rest", "resilient"]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+requests = "^2.31.0"
+python-dotenv = "^1.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-mock = "^3.11.1"
+pytest-cov = "^4.1.0"
+black = "^23.9.0"
+flake8 = "^6.1.0"
+mypy = "^1.5.0"
+types-requests = "^2.31.0"
+
+[tool.poetry.scripts]
+github-connector-demo = "main:demo_github_connector"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "--verbose --tb=short"
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
